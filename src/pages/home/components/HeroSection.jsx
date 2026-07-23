@@ -24,7 +24,7 @@ export default function HeroSection() {
       }}
       className="h-screen"
     >
-      <h1 className=" text-3xl font-bold text-white">{movie.title}</h1>
+      <h1 className="text-3xl font-bold text-white">{movie.title}</h1>
     </section>
   );
 }
