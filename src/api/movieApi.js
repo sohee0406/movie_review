@@ -1,0 +1,31 @@
+const baseUrl = "https://api.themoviedb.org/3/";
+
+const options = {
+  method: "GET",
+  headers: {
+    accept: "application/json",
+    Authorization: `Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2NzYzYWVlZjc2MTQxMDFmYTNiMGE2OTExNTdmMWM3NSIsIm5iZiI6MTc4NDAwMDEyNS40MzcsInN1YiI6IjZhNTVhZTdkM2Y0NzhjOGEyZWUxMTZhZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.8UfpfBgcP_2gllvk6mZ6wws81BkCwFioQGHEpTnQIoQ`,
+  },
+};
+
+const fetchMovie = async (endpoint) => {
+  const url = new URL(baseUrl + endpoint);
+  url.searchParams.set("language", "ko-kr");
+
+  const response = await fetch(url, options);
+
+  return response.json();
+};
+
+//영화 리스트 요청
+export const getNowPlaying = () => fetchMovie("movie/now_playing");
+export const getPopular = () => fetchMovie("movie/popular");
+export const getTopRated = () => fetchMovie("movie/top_rated");
+export const getUpcoming = () => fetchMovie("movie/upcoming");
+
+//영화 상세 요청
+export const getDetail = (movie_id) => fetchMovie(`movie/${movie_id}`);
+
+// // 영화 검색
+export const getSearch = (keyword) =>
+  fetchMovie(`search/movie?query=${keyword}`);

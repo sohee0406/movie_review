@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-https://chatgpt.com/share/6a604b63-95c4-83e8-96ec-a089f02dbb3e
-
 /* 기본 리셋 */
 *,
 *::before,
@@ -14,7 +12,7 @@ html,
 body,
 #root {
   height: 100%;
-  background-color: #000;
+  background-color: #141517;
   color: white;
 }
 
