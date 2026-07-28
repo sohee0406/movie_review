@@ -80,11 +80,9 @@ export default function TrendingSection() {
                     left-0
                     bottom-5
                     z-20
-
                     text-[38px]
                     sm:text-[45px]
                     lg:text-[55px]
-
                     font-black
                     text-white
                     leading-none
@@ -107,12 +105,9 @@ export default function TrendingSection() {
                     w-full
                     aspect-[2/3]
                     object-cover
-
                     rounded-xl
-
                     transition
                     duration-300
-
                     group-hover:scale-105
                   "
                 />

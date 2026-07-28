@@ -246,28 +246,14 @@ export default function RandomMovieSection() {
                 onClick={handleRandomMovie}
                 className="
                   px-4
-
                   py-2
-
                   text-sm
-
-
                   rounded-lg
-
-
                   bg-[#FF2F6E]
-
-
                   text-white
-
-
                   font-bold
-
-
                   transition
-
-
-                  hover:bg-[#ff1058]
+                  hover:bg-[#c4003b]
                 "
               >
                 🎲 다시 추천
@@ -276,31 +262,17 @@ export default function RandomMovieSection() {
               <button
                 className="
                   px-4
-
                   py-2
-
                   text-sm
-
-
                   rounded-lg
-
-
                   bg-white
-
-
                   text-black
-
-
                   font-bold
-
-
                   transition
-
-
-                  hover:bg-gray-200
+                  hover:bg-gray-300
                 "
               >
-                ⓘ 자세히 보기
+                자세히 보기 →
               </button>
             </div>
           </div>

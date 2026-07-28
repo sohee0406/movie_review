@@ -38,7 +38,7 @@ export default function HeroSection() {
     fetchData();
   }, []);
 
-  if (!movie) return null;
+  if (!movie) return;
 
   return (
     <section
@@ -265,19 +265,22 @@ export default function HeroSection() {
               "
             onClick={(e) => e.stopPropagation()}
           >
+            {/* 닫기 */}
+
             <button
               onClick={() => setShowTrailer(false)}
               className="
                   absolute
 
-                  -top-10
+                  -top-12
 
                   right-0
-
 
                   text-white
 
                   text-4xl
+
+                  hover:text-[#FF2F6E]
                 "
             >
               ×

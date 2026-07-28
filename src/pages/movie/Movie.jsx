@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { Heart } from "lucide-react";
+
 import { getDetail, getMovieVideos } from "../../api/movieApi";
+
 import {
   ORIGINAL_URL,
   W500_URL,
@@ -10,10 +13,12 @@ import {
 
 export default function Movie() {
   const { id } = useParams();
-  const navigate = useNavigate();
 
   const [movie, setMovie] = useState();
   const [trailerKey, setTrailerKey] = useState("");
+  const [showTrailer, setShowTrailer] = useState(false);
+
+  const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -21,20 +26,66 @@ export default function Movie() {
 
       const videos = await getMovieVideos(id);
 
+      const videoList = videos?.results || [];
+
       const trailer =
-        videos.results.find(
+        videoList.find(
           (video) => video.site === "YouTube" && video.type === "Trailer",
-        ) || videos.results.find((video) => video.site === "YouTube");
+        ) || videoList.find((video) => video.site === "YouTube");
 
       setMovie(detail);
 
       setTrailerKey(trailer?.key || "");
+
+      // 저장 여부 확인
+
+      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+      setIsFavorite(favorites.some((item) => item.id === detail.id));
     };
 
     fetchData();
   }, [id]);
 
-  if (!movie) return;
+  // ❤️ Favorite 저장
+
+  const handleFavorite = () => {
+    const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    const exists = favorites.find((item) => item.id === movie.id);
+
+    let updatedFavorites;
+
+    if (exists) {
+      updatedFavorites = favorites.filter((item) => item.id !== movie.id);
+
+      setIsFavorite(false);
+    } else {
+      updatedFavorites = [
+        ...favorites,
+
+        {
+          id: movie.id,
+
+          title: movie.title,
+
+          poster_path: movie.poster_path,
+
+          backdrop_path: movie.backdrop_path,
+
+          vote_average: movie.vote_average,
+
+          release_date: movie.release_date,
+        },
+      ];
+
+      setIsFavorite(true);
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+  };
+
+  if (!movie) return null;
 
   return (
     <main
@@ -44,37 +95,46 @@ export default function Movie() {
         text-white
       "
     >
-      {/* 배경 영역 */}
+      {/* 배경 */}
 
       <section
         className="
           relative
-          h-[55vh]
+          h-[45vh]
+          sm:h-[55vh]
           lg:h-[70vh]
         "
         style={{
           background: `
+
           linear-gradient(
-          rgba(0,0,0,.2),
-          rgba(0,0,0,1)
+            rgba(0,0,0,.2),
+            rgba(0,0,0,1)
           ),
+
           url(${ORIGINAL_URL}${movie.backdrop_path})
+
           center / cover
+
           `,
         }}
-      ></section>
+      />
 
-      {/* 상세 정보 */}
+      {/* 상세 영역 */}
 
       <section
         className="
           px-5
+          sm:px-10
           lg:px-20
           xl:px-[200px]
 
-          -mt-32
+          -mt-24
+
+          sm:-mt-32
 
           relative
+
           z-10
         "
       >
@@ -82,71 +142,112 @@ export default function Movie() {
           className="
             flex
             flex-col
-            lg:flex-row
+            md:flex-row
 
             gap-8
+            lg:gap-14
           "
         >
+          {/* 포스터 */}
+
+          <img
+            src={movie.poster_path ? `${W500_URL}${movie.poster_path}` : NO_IMG}
+            alt={movie.title}
+            className="
+              w-[200px]
+
+              sm:w-[260px]
+
+              lg:w-[340px]
+
+              rounded-2xl
+
+              shadow-2xl
+
+              shrink-0
+            "
+          />
+
           {/* 정보 */}
 
           <div
             className="
               max-w-[900px]
-              pt-2
             "
           >
-            <h1
-              className="
-                text-3xl
-                sm:text-4xl
-                lg:text-6xl
-
-                font-bold
-                mb-3
-              "
-            >
-              {movie.title}
-            </h1>
-
-            {/* 포스터 */}
-
-            <img
-              src={
-                movie.poster_path ? `${W500_URL}${movie.poster_path}` : NO_IMG
-              }
-              alt={movie.title}
-              className="
-              w-[180px]
-              sm:w-[220px]
-              lg:w-[280px]
-
-              rounded-xl
-
-              shadow-2xl
-            "
-            />
-
-            {/* 메타 정보 */}
+            {/* 제목 + 하트 */}
 
             <div
               className="
                 flex
-                flex-wrap
 
-                gap-4
+                items-center
 
-                mt-5
+                gap-5
 
-                text-sm
-
-                opacity-80
+                mb-5
               "
             >
-              <span>⭐ {movie.vote_average.toFixed(1)}</span>
+              <h1
+                className="
+                  text-4xl
+
+                  sm:text-5xl
+
+                  lg:text-7xl
+
+                  font-bold
+                "
+              >
+                {movie.title}
+              </h1>
+
+              {/* Favorite 버튼 */}
+
+              <button
+                onClick={handleFavorite}
+                className="
+                  w-12
+                  h-12
+                  rounded-full
+                  border
+                  border-white/30
+                  bg-black/30
+                  flex
+                  items-center
+                  justify-center
+
+                "
+              >
+                <Heart
+                  size={28}
+                  className={
+                    isFavorite ? "fill-[#FF2F6E] text-[#FF2F6E]" : "text-white"
+                  }
+                />
+              </button>
+            </div>
+
+            {/* 영화 정보 */}
+
+            <div
+              className="
+                flex
+
+                flex-wrap
+
+                gap-5
+
+                text-lg
+
+                text-white/80
+              "
+            >
+              <span>⭐ {movie.vote_average?.toFixed(1)}</span>
 
               <span>📅 {movie.release_date}</span>
 
-              <span>⏱ {movie.runtime}분</span>
+              {movie.runtime && <span>⏱ {movie.runtime}분</span>}
             </div>
 
             {/* 장르 */}
@@ -154,9 +255,10 @@ export default function Movie() {
             <div
               className="
                 flex
+
                 flex-wrap
 
-                gap-2
+                gap-3
 
                 mt-6
               "
@@ -165,17 +267,18 @@ export default function Movie() {
                 <span
                   key={genre.id}
                   className="
-                        px-3
-                        py-1
+                    px-4
 
-                        rounded-full
+                    py-2
 
-                        bg-[#FF2F6E]
+                    rounded-full
 
-                        text-xs
+                    bg-[#FF2F6E]
 
-                        font-semibold
-                      "
+                    text-sm
+
+                    font-semibold
+                  "
                 >
                   {genre.name}
                 </span>
@@ -188,50 +291,117 @@ export default function Movie() {
               className="
                 mt-8
 
-                text-sm
-                sm:text-base
-                lg:text-lg
+                text-lg
 
                 leading-relaxed
 
-                opacity-80
+                text-white/80
               "
             >
               {movie.overview || "등록된 줄거리가 없습니다."}
             </p>
 
-            {/* 예고편 */}
+            {/* 예고편 버튼 */}
 
             {trailerKey && (
-              <a
-                href={`${YOUTUBE_EMBED_URL}${trailerKey}`}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                onClick={() => setShowTrailer(true)}
                 className="
-                    inline-block
+                  mt-10
 
-                    mt-8
+                  px-8
 
-                    px-8
-                    py-3
+                  py-4
 
-                    rounded-lg
+                  rounded-xl
 
-                    bg-[#FF2F6E]
+                  bg-[#FF2F6E]
 
-                    font-bold
+                  font-bold
 
-                    hover:bg-[#ff1058]
+                  hover:bg-[#ff1058]
 
-                    transition
-                  "
+                  transition
+                "
               >
                 ▶ 예고편 보기
-              </a>
+              </button>
             )}
           </div>
         </div>
       </section>
+
+      {/* 예고편 모달 */}
+
+      {showTrailer && (
+        <div
+          className="
+            fixed
+
+            inset-0
+
+            bg-black/90
+
+            z-50
+
+            flex
+
+            items-center
+
+            justify-center
+
+            px-5
+          "
+          onClick={() => setShowTrailer(false)}
+        >
+          <div
+            className="
+              relative
+
+              w-full
+
+              max-w-5xl
+
+              aspect-video
+            "
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowTrailer(false)}
+              className="
+                absolute
+
+                -top-12
+
+                right-0
+
+                text-4xl
+
+                text-white
+              "
+            >
+              ×
+            </button>
+
+            <iframe
+              className="
+                w-full
+
+                h-full
+
+                rounded-xl
+              "
+              src={`${YOUTUBE_EMBED_URL}${trailerKey}?autoplay=1`}
+              title={movie.title}
+              allow="
+                autoplay;
+                encrypted-media
+              "
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

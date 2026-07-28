@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function Header() {
   return (
-    <header className="fixed top-0 left-0 w-full z-50 border-[#2F3136]">
+    <header className="fixed top-0 left-0 w-full z-50 bg-black">
       <div className="max-w-[1600px] mx-auto h-[70px] lg:h-[80px] px-5 lg:px-20 xl:px-40 flex items-center justify-between">
         {/* Logo */}
         <div className="group cursor-pointer">
