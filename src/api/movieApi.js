@@ -42,3 +42,11 @@ export const getGenres = () => fetchMovie("genre/movie/list");
 
 // 오늘 인기 영화
 export const getTrendingMovies = () => fetchMovie("trending/movie/day");
+
+// 출연진 감독정보
+export const getMovieCredits = (movie_id) =>
+  fetchMovie(`movie/${movie_id}/credits`);
+
+// 비슷한 영화 추천
+export const getSimilarMovies = (movie_id) =>
+  fetchMovie(`movie/${movie_id}/similar`);

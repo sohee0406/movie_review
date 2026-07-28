@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { getPopular, getGenres } from "../../../api/movieApi";
 import { ORIGINAL_URL } from "../../../constants/imgBaseUrl";
+import { Link } from "react-router-dom";
 
 export default function RandomMovieSection() {
   const [movie, setMovie] = useState(null);
@@ -170,11 +171,8 @@ export default function RandomMovieSection() {
               <div
                 className="
                   flex
-
                   flex-wrap
-
                   gap-2
-
                   my-3
                 "
               >
@@ -187,15 +185,10 @@ export default function RandomMovieSection() {
                         key={id}
                         className="
                           px-3
-
                           py-1
-
                           rounded-full
-
                           bg-white/20
-
                           text-sm
-
                           text-white
                         "
                       >
@@ -211,11 +204,8 @@ export default function RandomMovieSection() {
               <p
                 className="
                   text-white/70
-
                   text-sm
-
                   leading-relaxed
-
                   line-clamp-3
                 "
               >
@@ -228,17 +218,10 @@ export default function RandomMovieSection() {
             <div
               className="
                 absolute
-
                 bottom-5
-
                 right-5
-
-
                 flex
-
                 flex-row
-
-
                 gap-3
               "
             >
@@ -259,21 +242,21 @@ export default function RandomMovieSection() {
                 🎲 다시 추천
               </button>
 
-              <button
+              <Link
+                to={`/movie/${movie.id}`}
                 className="
-                  px-4
-                  py-2
-                  text-sm
-                  rounded-lg
-                  bg-white
-                  text-black
-                  font-bold
-                  transition
-                  hover:bg-gray-300
-                "
+                px-4
+                py-2
+                text-sm
+                rounded-lg
+                bg-white
+                font-bold
+                transition
+                hover:bg-gray-300
+              "
               >
-                자세히 보기 →
-              </button>
+                <span className="text-black">자세히 보기 →</span>
+              </Link>
             </div>
           </div>
         )}
