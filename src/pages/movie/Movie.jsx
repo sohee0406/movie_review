@@ -417,16 +417,16 @@ export default function Movie() {
 
         <div
           className="
-    mt-12
-  "
+            mt-12
+          "
         >
           <h3
             className="
-      text-2xl
-      lg:text-3xl
-      font-bold
-      mb-6
-    "
+              text-2xl
+              lg:text-3xl
+              font-bold
+              mb-6
+            "
           >
             👥 출연진
           </h3>
@@ -458,17 +458,16 @@ export default function Movie() {
               },
             }}
             className="
-      cursor-grab
-
-      active:cursor-grabbing
-    "
+              cursor-grab
+              active:cursor-grabbing
+            "
           >
             {credits?.cast?.slice(0, 15).map((actor) => (
               <SwiperSlide key={actor.id}>
                 <div
                   className="
-              text-center
-            "
+                    text-center
+                  "
                 >
                   <img
                     src={
@@ -478,48 +477,35 @@ export default function Movie() {
                     }
                     alt={actor.name}
                     className="
-                w-full
-
-                aspect-[3/4]
-
-                object-cover
-
-                rounded-xl
-
-                shadow-lg
-
-                bg-zinc-800
-              "
+                        w-full
+                        aspect-[3/4]
+                        object-cover
+                        rounded-xl
+                        shadow-lg
+                        bg-zinc-800
+                      "
                   />
 
                   <p
                     className="
-                mt-3
-
-                text-sm
-
-                lg:text-base
-
-                font-semibold
-
-                truncate
-              "
+                      mt-3
+                      text-sm
+                      lg:text-base
+                      font-semibold
+                      truncate
+                    "
                   >
                     {actor.name}
                   </p>
 
                   <p
                     className="
-                mt-1
-
-                text-xs
-
-                lg:text-sm
-
-                text-white/50
-
-                truncate
-              "
+                      mt-1
+                      text-xs
+                      lg:text-sm
+                      text-white/50
+                      truncate
+                    "
                   >
                     {actor.character}
                   </p>
@@ -533,17 +519,17 @@ export default function Movie() {
 
         <div
           className="
-    mt-20
-    pb-20
-  "
+            mt-20
+            pb-20
+          "
         >
           <h3
             className="
-      text-2xl
-      lg:text-3xl
-      font-bold
-      mb-6
-    "
+              text-2xl
+              lg:text-3xl
+              font-bold
+              mb-6
+            "
           >
             🎬 비슷한 영화 추천
           </h3>
