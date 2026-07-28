@@ -29,3 +29,16 @@ export const getDetail = (movie_id) => fetchMovie(`movie/${movie_id}`);
 // // 영화 검색
 export const getSearch = (keyword) =>
   fetchMovie(`search/movie?query=${keyword}`);
+
+// 영화 예고편
+export const getMovieVideos = (movie_id) =>
+  fetchMovie(`movie/${movie_id}/videos`);
+
+// 랜덤영화
+export const getRandomMovies = () => fetchMovie("movie/popular");
+
+// 장르
+export const getGenres = () => fetchMovie("genre/movie/list");
+
+// 오늘 인기 영화
+export const getTrendingMovies = () => fetchMovie("trending/movie/day");
