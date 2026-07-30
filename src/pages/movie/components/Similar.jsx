@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { W500_URL, NO_IMG } from "../../../constants/imgBaseUrl";
+import { Link } from "react-router-dom";
 
 export default function Similar({ similarMovies }) {
   return (
@@ -64,40 +65,47 @@ export default function Similar({ similarMovies }) {
         >
           {similarMovies?.map((item) => (
             <SwiperSlide key={item.id}>
-              <div
-                className="
-                    cursor-pointer
-                  "
-              >
-                <img
-                  src={
-                    item.poster_path ? `${W500_URL}${item.poster_path}` : NO_IMG
-                  }
-                  alt={item.title}
+              <Link to={`/movie/${item.id}`}>
+                <div
                   className="
+                    cursor-pointer
+                    group
+                  "
+                >
+                  <img
+                    src={
+                      item.poster_path
+                        ? `${W500_URL}${item.poster_path}`
+                        : NO_IMG
+                    }
+                    alt={item.title}
+                    className="
                       w-full
                       aspect-[2/3]
                       object-cover
                       rounded-xl
                       shadow-lg
-                      hover:scale-105
+                      group-hover:scale-105
                       transition
                       duration-300
                     "
-                />
+                  />
 
-                <p
-                  className="
+                  <p
+                    className="
                       mt-3
                       text-sm
                       lg:text-base
                       font-semibold
                       truncate
+                      group-hover:text-[#FF2F6E]
+                      transition
                     "
-                >
-                  {item.title}
-                </p>
-              </div>
+                  >
+                    {item.title}
+                  </p>
+                </div>
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>

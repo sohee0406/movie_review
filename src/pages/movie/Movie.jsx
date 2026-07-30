@@ -1,25 +1,27 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
 import Actor from "./components/Actor";
 import MainInfo from "./components/MainInfo";
 import Similar from "./components/Similar";
-
 import {
   getDetail,
   getMovieCredits,
   getSimilarMovies,
   getMovieVideos,
 } from "../../api/movieApi";
+import { useScrollTop } from "../../lib/useScrollTop";
+import Loading from "../../components/Loading";
 
 export default function Movie() {
+  useScrollTop();
+
   const { id } = useParams();
 
   const [movie, setMovie] = useState();
+  const [loading, setLoading] = useState(true);
   const [credits, setCredits] = useState();
   const [similarMovies, setSimilarMovies] = useState([]);
   const [trailerKey, setTrailerKey] = useState();
-
   const [isFavorite, setIsFavorite] = useState();
   const [showTrailer, setShowTrailer] = useState();
 
@@ -51,20 +53,28 @@ export default function Movie() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const movieData = await getDetail(id);
-      const creditData = await getMovieCredits(id);
-      const similarData = await getSimilarMovies(id);
-      const videoData = await getMovieVideos(id);
+      try {
+        setLoading(true);
 
-      setMovie(movieData);
-      setCredits(creditData);
-      setSimilarMovies(similarData.results);
+        const movieData = await getDetail(id);
+        const creditData = await getMovieCredits(id);
+        const similarData = await getSimilarMovies(id);
+        const videoData = await getMovieVideos(id);
 
-      const trailer = videoData.results.find(
-        (video) => video.type === "Trailer" && video.site === "YouTube",
-      );
+        setMovie(movieData);
+        setCredits(creditData);
+        setSimilarMovies(similarData.results);
 
-      setTrailerKey(trailer?.key);
+        const trailer = videoData.results.find(
+          (video) => video.type === "Trailer" && video.site === "YouTube",
+        );
+
+        setTrailerKey(trailer?.key);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchData();
@@ -80,8 +90,9 @@ export default function Movie() {
     setIsFavorite(exists);
   }, [movie]);
 
-  if (!movie) {
-    return <div className="text-white">Loading...</div>;
+  // 로딩
+  if (loading) {
+    return <Loading />;
   }
 
   return (

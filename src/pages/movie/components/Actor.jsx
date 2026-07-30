@@ -19,11 +19,8 @@ export default function Actor({ credits }) {
       <div
         className="
           mt-12
-
           border-t
-
           border-white/20
-
           pt-8
         "
       >
@@ -67,7 +64,7 @@ export default function Actor({ credits }) {
             mb-6
           "
         >
-          👥 출연진
+          👥 출연
         </h3>
 
         <Swiper

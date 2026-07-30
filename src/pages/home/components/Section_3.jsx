@@ -91,6 +91,7 @@ export default function Section_3() {
                     shadow-lg
                     hover:scale-105
                     transition
+
                   "
                 />
 

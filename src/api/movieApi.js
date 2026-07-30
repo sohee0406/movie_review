@@ -11,6 +11,7 @@ const options = {
 const fetchMovie = async (endpoint) => {
   const url = new URL(baseUrl + endpoint);
   url.searchParams.set("language", "ko-kr");
+  url.searchParams.set("region", "KR");
 
   const response = await fetch(url, options);
 
@@ -39,6 +40,10 @@ export const getRandomMovies = () => fetchMovie("movie/popular");
 
 // 장르
 export const getGenres = () => fetchMovie("genre/movie/list");
+
+// 장르별 영화추천
+export const getMoviesByGenre = (genre_id) =>
+  fetchMovie(`discover/movie?with_genres=${genre_id}`);
 
 // 오늘 인기 영화
 export const getTrendingMovies = () => fetchMovie("trending/movie/day");
