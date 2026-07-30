@@ -11,6 +11,7 @@ import {
 } from "../../api/movieApi";
 import { useScrollTop } from "../../lib/useScrollTop";
 import Loading from "../../components/Loading";
+import PageTitle from "../../components/PageTitle";
 
 export default function Movie() {
   useScrollTop();
@@ -97,6 +98,7 @@ export default function Movie() {
 
   return (
     <div>
+      <PageTitle title={"DETAIL"} />
       <MainInfo
         movie={movie}
         handleFavorite={handleFavorite}

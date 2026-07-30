@@ -4,6 +4,7 @@ import { Search as SearchIcon } from "lucide-react";
 import { useScrollTop } from "../../lib/useScrollTop";
 import { Link } from "react-router-dom";
 import { NO_IMG, W500_URL } from "../../constants/imgBaseUrl";
+import PageTitle from "../../components/PageTitle";
 
 export default function Search() {
   const [keyword, setKeyword] = useState("");
@@ -35,6 +36,7 @@ export default function Search() {
         xl:px-[200px]
       "
     >
+      <PageTitle title={"Search"} />
       {/* 검색창 */}
 
       <form onSubmit={onSubmit}>

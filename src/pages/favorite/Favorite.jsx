@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { W500_URL, NO_IMG } from "../../constants/imgBaseUrl";
+import PageTitle from "../../components/PageTitle";
 
 export default function Favorite() {
   const [favorites, setFavorites] = useState([]);
@@ -23,6 +24,7 @@ export default function Favorite() {
         py-30
       "
     >
+      <PageTitle title={"FAVORITE"} />
       <h1
         className="
           text-2xl
