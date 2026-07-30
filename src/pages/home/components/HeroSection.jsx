@@ -55,7 +55,7 @@ export default function HeroSection() {
         `,
       }}
       className="
-        h-screen
+        h-[80vh]
         px-5
         lg:px-20
         xl:px-[200px]

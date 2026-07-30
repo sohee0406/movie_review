@@ -2,27 +2,23 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { getGenres, getMoviesByGenre } from "../../../api/movieApi";
+import { getMoviesByGenre } from "../../../api/movieApi";
+import { RECOMMEND_GENRES } from "../../../constants/genres";
 import { W500_URL, NO_IMG } from "../../../constants/imgBaseUrl";
 
 export default function Section_6() {
-  const [genres, setGenres] = useState([]);
+  const genres = RECOMMEND_GENRES;
   const [movies, setMovies] = useState([]);
 
   const [activeGenre, setActiveGenre] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const genreData = await getGenres();
+      const firstGenre = RECOMMEND_GENRES[0];
 
-      setGenres(genreData.genres);
+      setActiveGenre(firstGenre.id);
 
-      // 처음 보여줄 장르
-      const first = genreData.genres[0];
-
-      setActiveGenre(first.id);
-
-      const movieData = await getMoviesByGenre(first.id);
+      const movieData = await getMoviesByGenre(firstGenre.id);
 
       setMovies(movieData.results);
     };

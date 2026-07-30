@@ -46,7 +46,7 @@ export default function Section_2() {
           mb-8
         "
       >
-        🔥 TRENDING TODAY
+        🔥 오늘의 HOT 영화
       </h2>
 
       <Swiper

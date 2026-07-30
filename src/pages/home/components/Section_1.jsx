@@ -42,29 +42,21 @@ export default function Section_1() {
       <div
         className="
           relative
-          min-h-[450px]
-          lg:min-h-[400px]
+          h-[450px]
+          lg:h-[400px]
           rounded-2xl
           overflow-hidden
           bg-zinc-900
-        "
+          "
         style={
           movie
             ? {
-                background: `
-                  linear-gradient(
-                    rgba(0,0,0,.3),
-                    rgba(0,0,0,.85)
-                  ),
-                  url(${ORIGINAL_URL}${movie.backdrop_path})
-                  center / cover no-repeat
-                `,
+                background: `linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.85)),
+            url(${ORIGINAL_URL}${movie.backdrop_path})center / cover no-repeat`,
               }
             : {}
         }
       >
-        {/* 빈 상태 */}
-
         {!movie && (
           <div
             className="
@@ -73,33 +65,73 @@ export default function Section_1() {
               flex-col
               items-center
               justify-center
-              text-white/50
+              text-center
+              relative
+              overflow-hidden
             "
           >
-            <p
+            {/* 배경 효과 */}
+            <div
               className="
-                mb-5
-                text-lg
+                absolute
+                inset-0
+                bg-gradient-to-br
+                from-[#FF2F6E]/20
+                via-transparent
+                to-purple-500/20
               "
-            >
-              랜덤 영화를 추천받아보세요 🍿
-            </p>
+            />
 
-            <button
-              onClick={handleRandomMovie}
-              className="
-                px-8
-                py-3
+            <div className="relative z-10">
+              {/* 아이콘 */}
+              <div
+                className="
+                  text-6xl
+                  mb-6
+                  animate-bounce
+                "
+              >
+                🎬
+              </div>
+
+              <h3
+                className="
+                  text-2xl
+                  lg:text-3xl
+                  font-bold
+                  text-white
+                  mb-3
+                "
+              >
+                오늘의 영화는?
+              </h3>
+
+              <p
+                className="
+                  text-white/60
+                  mb-8
+                "
+              >
+                랜덤 영화를 추천받아보세요 🍿
+              </p>
+
+              <button
+                onClick={handleRandomMovie}
+                className="
+                px-10
+                py-4
                 rounded-xl
                 bg-[#FF2F6E]
                 text-white
                 font-bold
-                transition
+                hover:scale-105
                 hover:bg-[#ff1058]
+                transition
               "
-            >
-              🎲 랜덤 추천 받기
-            </button>
+              >
+                🎲 랜덤 추천 받기
+              </button>
+            </div>
           </div>
         )}
 
