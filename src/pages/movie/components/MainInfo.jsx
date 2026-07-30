@@ -5,19 +5,14 @@ import {
   W500_URL,
   YOUTUBE_EMBED_URL,
   NO_IMG,
-} from "../../constants/imgBaseUrl";
+} from "../../../constants/imgBaseUrl";
 
 export default function MainInfo({
   movie,
-
   handleFavorite,
-
   isFavorite,
-
   trailerKey,
-
   showTrailer,
-
   setShowTrailer,
 }) {
   return (
@@ -33,25 +28,18 @@ export default function MainInfo({
       <section
         className="
           relative
-
           h-[45vh]
-
           sm:h-[55vh]
-
           lg:h-[70vh]
         "
         style={{
           background: `
-
-          linear-gradient(
-            rgba(0,0,0,.2),
-            rgba(0,0,0,1)
-          ),
-
-          url(${ORIGINAL_URL}${movie.backdrop_path})
-
-          center / cover
-
+            linear-gradient(
+              rgba(0,0,0,.2),
+              rgba(0,0,0,1)
+            ),
+            url(${ORIGINAL_URL}${movie.backdrop_path})
+            center / cover
           `,
         }}
       />
@@ -61,32 +49,26 @@ export default function MainInfo({
       <section
         className="
           px-5
-
           sm:px-10
-
           lg:px-20
-
           xl:px-[200px]
 
           -mt-24
-
           sm:-mt-32
 
-          relative
+          pb-20
+          sm:pb-32
 
+          relative
           z-10
         "
       >
         <div
           className="
             flex
-
             flex-col
-
             md:flex-row
-
             gap-8
-
             lg:gap-14
           "
         >
@@ -97,9 +79,7 @@ export default function MainInfo({
             alt={movie.title}
             className="
               w-[200px]
-
               sm:w-[260px]
-
               lg:w-[340px]
 
               rounded-2xl
@@ -122,22 +102,16 @@ export default function MainInfo({
             <div
               className="
                 flex
-
                 items-center
-
                 gap-5
-
                 mb-5
               "
             >
               <h1
                 className="
                   text-3xl
-
                   sm:text-4xl
-
                   lg:text-5xl
-
                   font-bold
                 "
               >
@@ -148,21 +122,16 @@ export default function MainInfo({
                 onClick={handleFavorite}
                 className="
                   w-12
-
                   h-12
-
                   rounded-full
 
                   border
-
                   border-white/30
 
                   bg-black/30
 
                   flex
-
                   items-center
-
                   justify-center
 
                   hover:scale-110
@@ -184,13 +153,9 @@ export default function MainInfo({
             <div
               className="
                 flex
-
                 flex-wrap
-
                 gap-5
-
                 text-lg
-
                 text-white/80
               "
             >
@@ -206,11 +171,8 @@ export default function MainInfo({
             <div
               className="
                 flex
-
                 flex-wrap
-
                 gap-3
-
                 mt-6
               "
             >
@@ -218,18 +180,13 @@ export default function MainInfo({
                 <span
                   key={genre.id}
                   className="
-                      px-4
-
-                      py-2
-
-                      rounded-full
-
-                      bg-[#FF2F6E]
-
-                      text-sm
-
-                      font-semibold
-                    "
+                    px-4
+                    py-2
+                    rounded-full
+                    bg-[#FF2F6E]
+                    text-sm
+                    font-semibold
+                  "
                 >
                   {genre.name}
                 </span>
@@ -241,11 +198,8 @@ export default function MainInfo({
             <p
               className="
                 mt-8
-
                 text-lg
-
                 leading-relaxed
-
                 text-white/80
               "
             >
@@ -258,22 +212,19 @@ export default function MainInfo({
               <button
                 onClick={() => setShowTrailer(true)}
                 className="
-                    mt-10
+                  mt-10
+                  px-8
+                  py-4
+                  rounded-xl
 
-                    px-8
+                  bg-[#FF2F6E]
 
-                    py-4
+                  font-bold
 
-                    rounded-xl
+                  hover:bg-[#ff1058]
 
-                    bg-[#FF2F6E]
-
-                    font-bold
-
-                    hover:bg-[#ff1058]
-
-                    transition
-                  "
+                  transition
+                "
               >
                 ▶ 예고편 보기
               </button>
@@ -287,67 +238,61 @@ export default function MainInfo({
       {showTrailer && (
         <div
           className="
-              fixed
+            fixed
+            inset-0
 
-              inset-0
+            bg-black/90
 
-              bg-black/90
+            z-50
 
-              z-50
+            flex
+            items-center
+            justify-center
 
-              flex
-
-              items-center
-
-              justify-center
-
-              px-5
-            "
+            px-5
+          "
           onClick={() => setShowTrailer(false)}
         >
           <div
             className="
-                relative
+              relative
 
-                w-full
+              w-full
+              max-w-5xl
 
-                max-w-5xl
-
-                aspect-video
-              "
+              aspect-video
+            "
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setShowTrailer(false)}
               className="
-                  absolute
+                absolute
 
-                  -top-12
+                -top-12
 
-                  right-0
+                right-0
 
-                  text-4xl
+                text-4xl
 
-                  text-white
-                "
+                text-white
+              "
             >
               ×
             </button>
 
             <iframe
               className="
-                  w-full
-
-                  h-full
-
-                  rounded-xl
-                "
+                w-full
+                h-full
+                rounded-xl
+              "
               src={`${YOUTUBE_EMBED_URL}${trailerKey}?autoplay=1`}
               title={movie.title}
               allow="
-                  autoplay;
-                  encrypted-media
-                "
+                autoplay;
+                encrypted-media
+              "
               allowFullScreen
             />
           </div>

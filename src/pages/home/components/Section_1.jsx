@@ -3,7 +3,7 @@ import { getPopular, getGenres } from "../../../api/movieApi";
 import { ORIGINAL_URL } from "../../../constants/imgBaseUrl";
 import { Link } from "react-router-dom";
 
-export default function RandomMovieSection() {
+export default function Section_1() {
   const [movie, setMovie] = useState(null);
   const [genres, setGenres] = useState([]);
 
@@ -42,15 +42,10 @@ export default function RandomMovieSection() {
       <div
         className="
           relative
-
           min-h-[450px]
-
           lg:min-h-[400px]
-
           rounded-2xl
-
           overflow-hidden
-
           bg-zinc-900
         "
         style={
@@ -74,22 +69,16 @@ export default function RandomMovieSection() {
           <div
             className="
               h-[450px]
-
               flex
-
               flex-col
-
               items-center
-
               justify-center
-
               text-white/50
             "
           >
             <p
               className="
                 mb-5
-
                 text-lg
               "
             >
@@ -100,19 +89,12 @@ export default function RandomMovieSection() {
               onClick={handleRandomMovie}
               className="
                 px-8
-
                 py-3
-
                 rounded-xl
-
                 bg-[#FF2F6E]
-
                 text-white
-
                 font-bold
-
                 transition
-
                 hover:bg-[#ff1058]
               "
             >
@@ -127,17 +109,11 @@ export default function RandomMovieSection() {
           <div
             className="
               p-6
-
               lg:p-8
-
               min-h-[450px]
-
               lg:min-h-[400px]
-
               flex
-
               flex-col
-
               justify-end
             "
           >
@@ -146,9 +122,7 @@ export default function RandomMovieSection() {
             <div
               className="
                 max-w-[600px]
-
                 pb-20
-
                 lg:pb-10
               "
             >
@@ -157,9 +131,7 @@ export default function RandomMovieSection() {
               <h3
                 className="
                   text-2xl
-
                   sm:text-3xl
-
                   font-bold
                 "
               >

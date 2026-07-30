@@ -1,7 +1,6 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-
-import { ACTOR_IMG, NO_IMG } from "../../constants/imgBaseUrl";
+import { ACTOR_IMG, NO_IMG } from "../../../constants/imgBaseUrl";
 
 export default function Actor({ credits }) {
   return (

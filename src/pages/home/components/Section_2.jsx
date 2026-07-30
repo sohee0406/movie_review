@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { Link } from "react-router-dom";
 
-export default function TrendingSection() {
+export default function Section_2() {
   const [movies, setMovies] = useState([]);
 
   useEffect(() => {
@@ -23,10 +23,16 @@ export default function TrendingSection() {
   return (
     <section
       className="
+
+        text-white
+
         px-5
+        sm:px-10
         lg:px-20
         xl:px-[200px]
+
         py-12
+
         overflow-hidden
       "
     >
@@ -34,104 +40,99 @@ export default function TrendingSection() {
         className="
           text-2xl
           lg:text-4xl
+
           font-bold
-          mb-6
+
+          mb-8
         "
       >
         🔥 TRENDING TODAY
       </h2>
 
-      <div
-        className="
-          ml-2
-          pl-2
-        "
+      <Swiper
+        slidesPerView={2}
+        spaceBetween={20}
+        grabCursor={true}
+        breakpoints={{
+          480: {
+            slidesPerView: 2.5,
+          },
+
+          640: {
+            slidesPerView: 3,
+          },
+
+          1024: {
+            slidesPerView: 5,
+          },
+
+          1280: {
+            slidesPerView: 6,
+          },
+        }}
       >
-        <Swiper
-          slidesPerView={2}
-          spaceBetween={20}
-          grabCursor={true}
-          breakpoints={{
-            640: {
-              slidesPerView: 3,
-              spaceBetween: 20,
-            },
-
-            1024: {
-              slidesPerView: 5,
-              spaceBetween: 24,
-            },
-          }}
-        >
-          {movies.map((movie, index) => (
-            <SwiperSlide key={movie.id}>
-              <Link to={`/movie/${movie.id}`}>
-                <div
-                  className="
-                  relative
+        {movies.map((movie) => (
+          <SwiperSlide key={movie.id}>
+            <Link to={`/movie/${movie.id}`}>
+              <div
+                className="
+                  cursor-pointer
                   group
-                  cursor-grab
-                  active:cursor-grabbing
-                  pl-5
-                  hover:text-[#FF2F6E]
-                  transition
                 "
-                >
-                  {/* 순위 */}
-                  <span
-                    className="
-                    absolute
-                    left-1
-                    bottom-7
-                    z-20
-                    text-[32px]
-                    sm:text-[40px]
-                    lg:text-[50px]
-                    font-black
-                    text-white
-                    leading-none
-                  "
-                  >
-                    {index + 1}
-                  </span>
+              >
+                {/* 포스터 */}
 
-                  {/* 포스터 */}
-                  <img
-                    src={
-                      movie.poster_path
-                        ? `${W500_URL}${movie.poster_path}`
-                        : NO_IMG
-                    }
-                    alt={movie.title}
-                    className="
+                <img
+                  src={
+                    movie.poster_path
+                      ? `${W500_URL}${movie.poster_path}`
+                      : NO_IMG
+                  }
+                  alt={movie.title}
+                  className="
                     w-full
                     aspect-[2/3]
                     object-cover
                     rounded-xl
+                    shadow-lg
+                    group-hover:scale-105
                     transition
-                    duration-300
-                    
                   "
-                  />
+                />
 
-                  {/* 제목 */}
-                  <h3
-                    className="
-                    mt-5
+                {/* 제목 */}
+
+                <h3
+                  className="
+                    mt-3
                     text-sm
+                    lg:text-base
                     font-semibold
                     truncate
-                    
+                    group-hover:text-[#FF2F6E]
+                    transition
                   "
-                  >
-                    {movie.title}
-                  </h3>
-                </div>
-              </Link>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+                >
+                  {movie.title}
+                </h3>
+
+                {/* 평점 */}
+
+                <p
+                  className="
+                    mt-1
+                    text-sm
+                    text-white/60
+                  "
+                >
+                  <span className="text-yellow-200">⭐</span>
+                  {movie.vote_average?.toFixed(1)}
+                </p>
+              </div>
+            </Link>
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </section>
   );
 }

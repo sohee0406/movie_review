@@ -1,7 +1,6 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-
-import { W500_URL, NO_IMG } from "../../constants/imgBaseUrl";
+import { W500_URL, NO_IMG } from "../../../constants/imgBaseUrl";
 
 export default function Similar({ similarMovies }) {
   return (
@@ -11,7 +10,6 @@ export default function Similar({ similarMovies }) {
         sm:px-10
         lg:px-20
         xl:px-[200px]
-
         pb-20
       "
     >
@@ -61,7 +59,6 @@ export default function Similar({ similarMovies }) {
           }}
           className="
             cursor-grab
-
             active:cursor-grabbing
           "
         >
@@ -79,19 +76,12 @@ export default function Similar({ similarMovies }) {
                   alt={item.title}
                   className="
                       w-full
-
                       aspect-[2/3]
-
                       object-cover
-
                       rounded-xl
-
                       shadow-lg
-
                       hover:scale-105
-
                       transition
-
                       duration-300
                     "
                 />
@@ -99,13 +89,9 @@ export default function Similar({ similarMovies }) {
                 <p
                   className="
                       mt-3
-
                       text-sm
-
                       lg:text-base
-
                       font-semibold
-
                       truncate
                     "
                 >
